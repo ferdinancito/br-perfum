@@ -3,6 +3,7 @@ const path = require('path');
 
 const DATA_DIR = path.join(__dirname, 'data');
 const DB_PATH = path.join(DATA_DIR, 'db.json');
+const SEED_PATH = path.join(DATA_DIR, 'seed.json');
 
 const DEFAULT_DB = {
   products: [
@@ -48,6 +49,10 @@ const DEFAULT_DB = {
 function ensureDb() {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
   if (!fs.existsSync(DB_PATH)) {
+    if (fs.existsSync(SEED_PATH)) {
+      fs.copyFileSync(SEED_PATH, DB_PATH);
+      return;
+    }
     fs.writeFileSync(DB_PATH, JSON.stringify(DEFAULT_DB, null, 2), 'utf8');
   }
 }
