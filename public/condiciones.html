@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Condiciones | BR Atelier Essence</title>
+  <meta name="description" content="Condiciones de compra y envío de BR Atelier Essence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <span class="topbar-inner">
+      <span>Envíos a coordinar · Atención personalizada por WhatsApp</span>
+      <a class="topbar-wa" href="https://wa.me/56900000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 32 32" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19.11 17.53c-.27-.14-1.6-.79-1.84-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.59-1.5-1.86-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27 0 1.34.98 2.64 1.11 2.82.14.18 1.93 2.95 4.68 4.14.65.28 1.16.45 1.56.58.66.21 1.26.18 1.73.11.53-.08 1.6-.65 1.83-1.29.23-.64.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32zM16.03 5.33c-5.86 0-10.62 4.76-10.62 10.62 0 1.87.49 3.69 1.42 5.3l-1.51 5.52 5.65-1.48a10.58 10.58 0 0 0 5.06 1.29h.01c5.85 0 10.61-4.76 10.61-10.62 0-2.84-1.1-5.51-3.11-7.52a10.55 10.55 0 0 0-7.51-3.11zm0 19.46h-.01a8.8 8.8 0 0 1-4.48-1.23l-.32-.19-3.35.88.89-3.27-.21-.34a8.8 8.8 0 0 1-1.35-4.69c0-4.87 3.96-8.83 8.84-8.83 2.36 0 4.58.92 6.25 2.59a8.78 8.78 0 0 1 2.58 6.25c0 4.87-3.96 8.83-8.84 8.83z"/></svg>
+      </a>
+    </span>
+  </div>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo.png" alt="BR Atelier Essence" class="brand-logo" />
+      </a>
+      <nav class="nav">
+        <a href="/">Inicio</a>
+        <a href="/catalogo.html">Catálogo</a>
+        <a href="/condiciones.html" class="active">Condiciones</a>
+      </nav>
+      <button class="cart-btn" id="openCartBtn" aria-label="Abrir carrito">
+        <span>Carrito</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Información</p>
+      <h1>Condiciones</h1>
+      <p class="muted">Detalles de compra, envíos y atención.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container conditions">
+      <div class="condition-card">
+        <h3>Pedidos</h3>
+        <p>Los pedidos se realizan a través del carrito de la página. Una vez recibido, confirmamos disponibilidad y detalles por WhatsApp.</p>
+      </div>
+      <div class="condition-card">
+        <h3>Stock y disponibilidad</h3>
+        <p>El stock mostrado en la web es referencial y se confirma al momento de la compra. Si un producto no está disponible, te ofreceremos una alternativa.</p>
+      </div>
+      <div class="condition-card">
+        <h3>Precios</h3>
+        <p>Los precios están expresados en pesos chilenos (CLP) y pueden cambiar según disponibilidad o actualización de catálogo.</p>
+      </div>
+      <div class="condition-card">
+        <h3>Envíos y entregas</h3>
+        <p>Los envíos y entregas se coordinan por WhatsApp según tu ubicación. El costo y tiempo de despacho se informan antes de confirmar.</p>
+      </div>
+      <div class="condition-card">
+        <h3>Cambios</h3>
+        <p>Si tienes algún problema con tu pedido, contáctanos por WhatsApp para revisarlo y brindarte una solución.</p>
+      </div>
+      <div class="condition-card">
+        <h3>Atención</h3>
+        <p>Atención personalizada por WhatsApp para resolver dudas, consultar fragancias y coordinar tu compra.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> BR Atelier Essence. Todos los derechos reservados.</p>
+      <a href="/admin" class="footer-admin">Admin</a>
+    </div>
+  </footer>
+
+  <!-- Cart drawer (para mantener carrito disponible) -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Tu carrito</h3>
+      <button class="icon-btn" id="closeCartBtn" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Hacer pedido</button>
+      <button class="btn btn-ghost btn-block" id="clearCartBtn">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" id="checkoutOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Finalizar pedido</h3>
+        <button class="icon-btn" id="closeCheckoutBtn" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="checkoutForm" class="modal-body">
+        <p class="muted small">Completa tus datos y confirmaremos tu pedido por contacto.</p>
+        <label class="field"><span>Nombre *</span><input class="input" name="customer" required /></label>
+        <label class="field"><span>Teléfono / WhatsApp *</span><input class="input" name="phone" required /></label>
+        <label class="field"><span>Email (opcional)</span><input class="input" name="email" type="email" /></label>
+        <label class="field"><span>Dirección / Comuna (opcional)</span><input class="input" name="address" /></label>
+        <div class="order-summary" id="checkoutSummary"></div>
+        <div class="form-error" id="checkoutError"></div>
+        <button type="submit" class="btn btn-primary btn-block" id="submitOrderBtn">Confirmar pedido</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="successOverlay">
+    <div class="modal modal-sm">
+      <div class="modal-body success">
+        <div class="success-icon">✓</div>
+        <h3>¡Pedido recibido!</h3>
+        <p class="muted" id="successText">Tu pedido fue registrado. Te contactaremos para coordinar.</p>
+        <a id="igLink" class="btn btn-primary btn-block" href="https://wa.me/56900000000" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+        <button class="btn btn-ghost btn-block" id="closeSuccessBtn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <template id="productCardTpl">
+    <article class="product-card">
+      <div class="product-media">
+        <img class="product-img" alt="" loading="lazy" />
+        <span class="badge-stock"></span>
+      </div>
+      <div class="product-body">
+        <p class="product-brand"></p>
+        <h3 class="product-name"></h3>
+        <p class="product-desc"></p>
+        <div class="product-bottom">
+          <span class="product-price"></span>
+          <button class="btn btn-small add-btn">Agregar</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>

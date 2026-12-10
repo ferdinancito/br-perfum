@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | BR Atelier Essence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <a class="brand" href="/">
+          <img src="/assets/logo.png" alt="BR Atelier Essence" class="brand-logo" />
+          <span class="brand-admin-tag">Admin</span>
+        </a>
+        <div class="admin-header-actions">
+          <a class="link" href="/" target="_blank">Ver tienda</a>
+          <button id="logoutBtn" class="btn btn-ghost btn-small hidden">Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <!-- Login -->
+      <section id="loginView" class="card login-card">
+        <p class="eyebrow">Panel de administración</p>
+        <h1>Iniciar sesión</h1>
+        <p class="muted">Accede para gestionar productos, stock y pedidos.</p>
+        <form id="loginForm" class="form">
+          <label class="field">
+            <span>Usuario</span>
+            <input class="input" name="username" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <span>Contraseña</span>
+            <input class="input" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <div id="loginError" class="form-error"></div>
+          <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+        </form>
+        <p class="muted small note">Credenciales iniciales: <code>admin</code> / <code>admin123</code> (cámbialas en el servidor).</p>
+      </section>
+
+      <!-- Dashboard -->
+      <section id="dashboardView" class="hidden">
+        <div class="dash-top">
+          <div>
+            <p class="eyebrow">Administración</p>
+            <h1>Panel</h1>
+            <p class="muted">Gestiona el catálogo y los pedidos de tu tienda.</p>
+          </div>
+        </div>
+
+        <div class="stats" id="stats">
+          <div class="stat"><span class="stat-label">Productos</span><strong class="stat-value" id="statProducts">0</strong></div>
+          <div class="stat"><span class="stat-label">Stock total</span><strong class="stat-value" id="statStock">0</strong></div>
+          <div class="stat"><span class="stat-label">Pedidos</span><strong class="stat-value" id="statOrders">0</strong></div>
+          <div class="stat"><span class="stat-label">Pendientes</span><strong class="stat-value" id="statPending">0</strong></div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="products">Productos</button>
+          <button class="tab" data-tab="orders">Pedidos</button>
+          <button class="tab" data-tab="activity">Actividad <span id="activityBadge" class="badge-count hidden">0</span></button>
+        </div>
+
+        <!-- Products tab -->
+        <div id="tab-products" class="tab-panel">
+          <div class="panel-head">
+            <h2>Productos</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="syncTorresBtn" class="btn btn-ghost btn-small">Sincronizar Torres</button>
+              <button id="newProductBtn" class="btn btn-primary btn-small">+ Nuevo producto</button>
+            </div>
+          </div>
+          <p class="muted small" id="syncStatus" style="margin:-6px 0 14px;"></p>
+
+          <div id="productFormWrap" class="card form-card hidden">
+            <div class="form-card-head">
+              <h3 id="productFormTitle">Nuevo producto</h3>
+              <button id="cancelProductBtn" class="btn btn-ghost btn-small">Cancelar</button>
+            </div>
+            <form id="productForm" class="form-grid">
+              <input type="hidden" name="id" />
+              <label class="field">
+                <span>Nombre *</span>
+                <input class="input" name="name" required />
+              </label>
+              <label class="field">
+                <span>Marca / Línea</span>
+                <input class="input" name="brand" placeholder="BR Atelier Essence" />
+              </label>
+              <label class="field">
+                <span>Precio (CLP) *</span>
+                <input class="input" name="price" type="number" min="0" step="1" required />
+              </label>
+              <label class="field">
+                <span>Stock *</span>
+                <input class="input" name="stock" type="number" min="0" step="1" required />
+              </label>
+              <label class="field field-full">
+                <span>URL de imagen</span>
+                <input class="input" name="image" placeholder="https://..." />
+              </label>
+              <label class="field field-full">
+                <span>Descripción</span>
+                <textarea class="input textarea" name="description" rows="3" placeholder="Notas, tamaño, tipo, etc."></textarea>
+              </label>
+              <label class="field check">
+                <input type="checkbox" name="active" checked />
+                <span>Producto activo (visible en la tienda)</span>
+              </label>
+              <div class="field-full form-actions">
+                <div id="productFormError" class="form-error"></div>
+                <button type="submit" class="btn btn-primary" id="saveProductBtn">Guardar producto</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                  <tr><td colspan="5" class="muted">Cargando...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders tab -->
+        <div id="tab-orders" class="tab-panel hidden">
+          <div class="panel-head">
+            <h2>Pedidos</h2>
+            <button id="refreshOrdersBtn" class="btn btn-ghost btn-small">Actualizar</button>
+          </div>
+          <div class="card table-card">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Pedido</th>
+                    <th>Cliente</th>
+                    <th>Detalle</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                  <tr><td colspan="5" class="muted">Cargando...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity tab -->
+        <div id="tab-activity" class="tab-panel hidden">
+          <div class="panel-head">
+            <h2>Actividad</h2>
+            <button id="refreshActivityBtn" class="btn btn-ghost btn-small">Actualizar</button>
+          </div>
+          <div class="card table-card">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Evento</th>
+                    <th>Detalle</th>
+                  </tr>
+                </thead>
+                <tbody id="activityTableBody">
+                  <tr><td colspan="3" class="muted">Cargando...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="muted small" style="margin-top:10px;">Se registran acciones como “agregar al carrito” desde la tienda.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/admin.js"></script>
+</body>
+</html>
