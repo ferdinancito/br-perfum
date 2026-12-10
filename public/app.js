@@ -18,6 +18,11 @@
   const checkoutSummary = $('checkoutSummary');
   const checkoutError = $('checkoutError');
   const searchInput = $('searchInput');
+  const brandFilter = $('brandFilter');
+  const genderFilter = $('genderFilter');
+  const stockFilter = $('stockFilter');
+  const sortFilter = $('sortFilter');
+  const resultsCount = $('resultsCount');
 
   const fmt = (n) =>
     new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(Number(n) || 0);
@@ -100,15 +105,46 @@
     return { text: 'Disponible', cls: '' };
   }
 
+  function getGender(p) {
+    const t = `${p.name || ''} ${p.description || ''}`.toLowerCase();
+    if (t.includes('unisex')) return 'unisex';
+    if (t.includes('mujer')) return 'mujer';
+    if (t.includes('hombre')) return 'hombre';
+    return '';
+  }
+
+  function populateBrandFilter() {
+    if (!brandFilter) return;
+    const brands = [...new Set(products.map((p) => (p.brand || '').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+    const current = brandFilter.value;
+    brandFilter.innerHTML = '<option value="">Todas las marcas</option>' + brands.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+    if (brands.includes(current)) brandFilter.value = current;
+  }
+
   function renderProducts() {
     if (!productsGrid) return;
     const q = ((searchInput ? searchInput.value : '') || '').trim().toLowerCase();
-    const list = products.filter((p) => {
+    const brand = brandFilter ? brandFilter.value : '';
+    const gender = genderFilter ? genderFilter.value : '';
+    const stock = stockFilter ? stockFilter.value : '';
+    const sort = sortFilter ? sortFilter.value : 'featured';
+
+    let list = products.filter((p) => {
       if (budgetMin !== null && Number(p.price) < budgetMin) return false;
       if (budgetMax !== null && Number(p.price) > budgetMax) return false;
+      if (brand && (p.brand || '') !== brand) return false;
+      if (gender && getGender(p) !== gender) return false;
+      if (stock === 'instock' && Number(p.stock) <= 0) return false;
+      if (stock === 'out' && Number(p.stock) > 0) return false;
       if (!q) return true;
-      return (p.name || '').toLowerCase().includes(q) || (p.brand || '').toLowerCase().includes(q);
+      return (p.name || '').toLowerCase().includes(q) || (p.brand || '').toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q);
     });
+
+    if (sort === 'price-asc') list.sort((a,b) => Number(a.price) - Number(b.price));
+    else if (sort === 'price-desc') list.sort((a,b) => Number(b.price) - Number(a.price));
+    else if (sort === 'name') list.sort((a,b) => (a.name||'').localeCompare(b.name||'', 'es'));
+
+    if (resultsCount) resultsCount.textContent = `${list.length} producto${list.length === 1 ? '' : 's'}`;
 
     productsGrid.innerHTML = '';
     if (list.length === 0) {
@@ -263,6 +299,7 @@
       if (!res.ok) throw new Error('Error al cargar productos');
       products = await res.json();
       syncCartWithProducts();
+      populateBrandFilter();
       renderProducts();
       renderCart();
     } catch (err) {
@@ -326,6 +363,10 @@
   const checkoutForm = $('checkoutForm');
   if (checkoutForm) checkoutForm.addEventListener('submit', submitOrder);
   if (searchInput) searchInput.addEventListener('input', renderProducts);
+  if (brandFilter) brandFilter.addEventListener('change', renderProducts);
+  if (genderFilter) genderFilter.addEventListener('change', renderProducts);
+  if (stockFilter) stockFilter.addEventListener('change', renderProducts);
+  if (sortFilter) sortFilter.addEventListener('change', renderProducts);
   const year = $('year'); if (year) year.textContent = String(new Date().getFullYear());
 
   // Budget filters

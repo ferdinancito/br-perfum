@@ -50,13 +50,36 @@
         <div>
           <p class="eyebrow">Fragancias</p>
           <h2>Nuestras fragancias</h2>
-        </div>
-        <div class="filters">
-          <input id="searchInput" class="input" type="search" placeholder="Buscar perfume..." />
+          <p class="muted small" id="resultsCount"></p>
         </div>
       </div>
+
+      <div class="catalog-filters">
+        <input id="searchInput" class="input" type="search" placeholder="Buscar perfume..." />
+        <select id="brandFilter" class="input">
+          <option value="">Todas las marcas</option>
+        </select>
+        <select id="genderFilter" class="input">
+          <option value="">Todos</option>
+          <option value="mujer">Mujer</option>
+          <option value="hombre">Hombre</option>
+          <option value="unisex">Unisex</option>
+        </select>
+        <select id="stockFilter" class="input">
+          <option value="">Disponibilidad</option>
+          <option value="instock">En stock</option>
+          <option value="out">Agotado</option>
+        </select>
+        <select id="sortFilter" class="input">
+          <option value="featured">Ordenar: destacados</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="name">Nombre A-Z</option>
+        </select>
+      </div>
+
       <div class="budget-filters" id="budgetFilters">
-        <button class="budget-chip active" data-min="" data-max="">Todos</button>
+        <button class="budget-chip active" data-min="" data-max="">Todos los precios</button>
         <button class="budget-chip" data-min="" data-max="45000">Hasta $45.000</button>
         <button class="budget-chip" data-min="45000" data-max="55000">$45.000 a $55.000</button>
         <button class="budget-chip" data-min="55000" data-max="70000">$55.000 a $70.000</button>
